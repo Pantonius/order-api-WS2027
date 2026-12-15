@@ -19,4 +19,5 @@ def _client(redis_url: str) -> redis.Redis:
 
 def get_cache(settings: Settings = Depends(get_settings)) -> redis.Redis:
     """FastAPI dependency. Tests override it with fakeredis."""
+    # pragma: no cover
     return _client(settings.redis_url)

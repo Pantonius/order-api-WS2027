@@ -1,0 +1,42 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/tools/agent_hooks/hooks.py\" guard --tool claude",
+            "timeout": 15,
+            "statusMessage": "Checking project policy..."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/tools/agent_hooks/hooks.py\" lint --tool claude",
+            "timeout": 60,
+            "statusMessage": "Running ruff..."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/tools/agent_hooks/hooks.py\" gate --tool claude",
+            "timeout": 300,
+            "statusMessage": "Quality gate: make lint, make test..."
+          }
+        ]
+      }
+    ]
+  }
+}
